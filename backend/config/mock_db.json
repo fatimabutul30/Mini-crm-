@@ -1,0 +1,133 @@
+{
+  "users": [
+    {
+      "_id": "bbt4vpx",
+      "username": "admin",
+      "password": "$2a$10$/hX8x3hTsR.HihfzAQZOeu6eDvXryCSm/1fsKdn8WWkwW6cBFPjHi",
+      "createdAt": "2026-06-15T16:56:52.402Z",
+      "updatedAt": "2026-06-15T16:56:52.402Z"
+    }
+  ],
+  "leads": [
+    {
+      "id": "q7k7kud",
+      "_id": "q7k7kud",
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "phone": "123-456-7890",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "Looking for cloud migration help.",
+      "createdAt": "2026-06-15T16:57:27.094Z",
+      "updatedAt": "2026-06-15T16:57:27.094Z"
+    },
+    {
+      "id": "e1a677f",
+      "_id": "e1a677f",
+      "name": "Bob Johnson",
+      "email": "bob@example.com",
+      "phone": "555-5678",
+      "source": "Referral",
+      "status": "Converted",
+      "notes": "Demo went successfully. Client signed contract!",
+      "createdAt": "2026-06-16T11:31:19.975Z",
+      "updatedAt": "2026-06-16T11:32:37.707Z"
+    },
+    {
+      "id": "hhzzpxl",
+      "_id": "hhzzpxl",
+      "name": "butul fatima",
+      "email": "fatimabutul30@gmail.com",
+      "phone": "9392548525",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-06-16T16:16:03.862Z",
+      "updatedAt": "2026-06-16T16:16:03.864Z"
+    },
+    {
+      "id": "rcymmpu",
+      "_id": "rcymmpu",
+      "name": "syed",
+      "email": "syed123@gmail.com",
+      "phone": "1234567891",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-06-16T16:16:26.796Z",
+      "updatedAt": "2026-06-16T16:16:26.797Z"
+    },
+    {
+      "id": "hdlcsuv",
+      "_id": "hdlcsuv",
+      "name": "syed",
+      "email": "syed123@gmail.com",
+      "phone": "1234567891",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-06-16T16:18:11.867Z",
+      "updatedAt": "2026-06-16T16:18:11.868Z"
+    },
+    {
+      "id": "d8ayeou",
+      "_id": "d8ayeou",
+      "name": "butul fatima",
+      "email": "fatimabutul30@gmail.com",
+      "phone": "9392548525",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-06-16T16:18:34.082Z",
+      "updatedAt": "2026-06-16T16:18:34.083Z"
+    },
+    {
+      "id": "1r52q77",
+      "_id": "1r52q77",
+      "name": "butul fatima",
+      "email": "fatimabutul30@gmail.com",
+      "phone": "9392548525",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-06-16T16:19:38.713Z",
+      "updatedAt": "2026-06-16T16:19:38.714Z"
+    },
+    {
+      "id": "64okje5",
+      "_id": "64okje5",
+      "name": "butul fatima",
+      "email": "fatimabutul30@gmail.com",
+      "phone": "9392548525",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-06-16T16:47:53.913Z",
+      "updatedAt": "2026-06-16T16:47:53.914Z"
+    },
+    {
+      "id": "eywd23e",
+      "_id": "eywd23e",
+      "name": "butul fatima",
+      "email": "fatimabutul30@gmail.com",
+      "phone": "9392548525",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-06-16T16:48:01.395Z",
+      "updatedAt": "2026-06-16T16:48:01.396Z"
+    },
+    {
+      "id": "fadzjxy",
+      "_id": "fadzjxy",
+      "name": "butul fatima",
+      "email": "fatimabutul30@gmail.com",
+      "phone": "9392548525",
+      "source": "Website Contact Form",
+      "status": "New",
+      "notes": "",
+      "createdAt": "2026-06-16T16:48:43.675Z",
+      "updatedAt": "2026-06-16T16:48:43.676Z"
+    }
+  ]
+}

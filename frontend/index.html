@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ascent Digital | Enterprise Software & Consulting Services</title>
+  <meta name="description" content="Accelerate your business transformation with premium custom application development, cloud solutions, and automation architectures.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="landing-page">
+
+  <!-- Header Navbar -->
+  <header class="landing-header">
+    <div class="logo">
+      <div class="logo-icon">A</div>
+      <span>Ascent Digital</span>
+    </div>
+    <nav>
+      <a href="login.html" class="btn btn-secondary">Admin Portal</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="landing-hero">
+    <div class="hero-left">
+      <div class="hero-tag">NEXT-GEN CONSULTING</div>
+      <h1 class="hero-title">Scale Your Operations With <span>Smart Architectures</span></h1>
+      <p class="hero-desc">We build premium, custom, cloud-ready software solutions and workflows that turn operational bottlenecks into strategic advantages.</p>
+      
+      <div class="hero-features">
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <div class="feature-text">
+            <h4>Rapid Automation</h4>
+            <p>Deploy systems that streamline repetitive client actions.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🛡️</span>
+          <div class="feature-text">
+            <h4>Secure Frameworks</h4>
+            <p>Fully compliant database security designs protect your pipeline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Lead Capture Card -->
+    <div class="hero-right">
+      <div class="card landing-form-card" style="position: relative;">
+        <!-- Loading Indicator -->
+        <div class="loading-overlay" id="form-loading">
+          <div class="spinner"></div>
+        </div>
+        
+        <div class="form-header">
+          <h3>Request a Consultation</h3>
+          <p>Submit your details to connect with our solutions architect.</p>
+        </div>
+
+        <form id="lead-capture-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Business Email *</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="john@company.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (555) 000-0000">
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Tell Us About Your Project</label>
+            <textarea id="notes" name="notes" class="form-control" placeholder="Describe the challenges or outcomes you are targeting..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script>
+    document.getElementById('lead-capture-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const notesInput = document.getElementById('notes');
+
+      // Manual client-side validation
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const notes = notesInput.value.trim();
+
+      if (!name) {
+        showToast('Please enter your name', 'error');
+        nameInput.focus();
+        return;
+      }
+
+      if (!email) {
+        showToast('Please enter your email', 'error');
+        emailInput.focus();
+        return;
+      }
+
+      const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+      if (!emailRegex.test(email)) {
+        showToast('Please enter a valid email address', 'error');
+        emailInput.focus();
+        return;
+      }
+
+      try {
+        toggleLoader('form-loading', true);
+        
+        const response = await apiRequest('/leads', {
+          method: 'POST',
+          body: {
+            name,
+            email,
+            phone,
+            source: 'Website Contact Form',
+            notes
+          }
+        });
+
+        if (response && response.success) {
+          showToast('Consultation request received successfully!', 'success');
+          document.getElementById('lead-capture-form').reset();
+        }
+      } catch (err) {
+        showToast(err.message || 'Submission failed. Please try again.', 'error');
+      } finally {
+        toggleLoader('form-loading', false);
+      }
+    });
+  </script>
+</body>
+</html>

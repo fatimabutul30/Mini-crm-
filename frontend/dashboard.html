@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Ascent CRM</title>
+  <meta name="description" content="Manage website leads, track statuses, edit notes, and analyze CRM statistics.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <div class="logo-icon">A</div>
+          <span>Ascent CRM</span>
+        </div>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="sidebar-menu-item active">
+          <a href="#">
+            <span class="menu-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item">
+          <a href="index.html" target="_blank">
+            <span class="menu-icon">🌐</span>
+            <span>Public Site</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar" id="admin-avatar">A</div>
+          <div class="user-info">
+            <span class="user-name" id="admin-username">Admin</span>
+            <span class="user-role">Lead Manager</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <div class="main-content">
+      <!-- Top Header Navbar -->
+      <header class="header-navbar">
+        <button class="toggle-sidebar-btn" id="toggle-sidebar-btn">☰</button>
+        <div class="page-title">
+          <h2>Lead Management</h2>
+        </div>
+        <div class="header-actions">
+          <button id="logout-btn" class="logout-btn">
+            <span>🚪</span> Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="dashboard-content" style="position: relative;">
+        <!-- Page Loader Overlay -->
+        <div class="loading-overlay" id="dashboard-loading">
+          <div class="spinner"></div>
+        </div>
+
+        <!-- Upper Banner -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <h3 style="font-size: 1.5rem; font-weight: 700;">Welcome back, <span id="admin-welcome" style="color: var(--color-primary);">Admin</span>!</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Here is an overview of your current marketing and website leads.</p>
+          </div>
+          <button class="btn btn-primary" id="open-add-modal-btn">
+            <span>➕</span> Add New Lead
+          </button>
+        </div>
+
+        <!-- Statistics Cards Grid -->
+        <section class="stats-grid">
+          <!-- Total Leads -->
+          <div class="card stat-card stat-total">
+            <div class="stat-flex">
+              <div class="stat-info">
+                <h5>Total Leads</h5>
+                <div class="stat-value" id="stat-total-val">0</div>
+              </div>
+              <div class="stat-icon">👥</div>
+            </div>
+          </div>
+          
+          <!-- New Leads -->
+          <div class="card stat-card stat-new">
+            <div class="stat-flex">
+              <div class="stat-info">
+                <h5>New Leads</h5>
+                <div class="stat-value" id="stat-new-val">0</div>
+              </div>
+              <div class="stat-icon">🌟</div>
+            </div>
+          </div>
+
+          <!-- Contacted Leads -->
+          <div class="card stat-card stat-contacted">
+            <div class="stat-flex">
+              <div class="stat-info">
+                <h5>Contacted</h5>
+                <div class="stat-value" id="stat-contacted-val">0</div>
+              </div>
+              <div class="stat-icon">📞</div>
+            </div>
+          </div>
+
+          <!-- Converted Leads -->
+          <div class="card stat-card stat-converted">
+            <div class="stat-flex">
+              <div class="stat-info">
+                <h5>Converted</h5>
+                <div class="stat-value" id="stat-converted-val">0</div>
+              </div>
+              <div class="stat-icon">🏆</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter Panel -->
+        <section class="card filter-panel">
+          <div class="filter-actions">
+            <!-- Search -->
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="search-input" class="search-input" placeholder="Search by name, email, source...">
+            </div>
+
+            <!-- Status Filter -->
+            <select id="status-filter" class="filter-select">
+              <option value="All">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Converted">Converted</option>
+            </select>
+
+            <!-- Sorting -->
+            <select id="sort-select" class="filter-select">
+              <option value="desc">Newest First</option>
+              <option value="asc">Oldest First</option>
+            </select>
+
+            <!-- Reset Button -->
+            <button class="btn btn-secondary" id="clear-filters-btn" style="padding: 10px 14px;">
+              Clear Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- Leads Table Card -->
+        <section class="card leads-table-card">
+          <div class="table-header-bar">
+            <h3 style="font-size: 1.15rem;">All Generated Leads</h3>
+            <span style="font-size: 0.85rem; color: var(--text-muted);" id="leads-count-lbl">Showing 0 leads</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="leads-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>Notes Preview</th>
+                  <th>Date Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table-body">
+                <!-- Data loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="table-empty" class="table-empty-state" style="display: none;">
+            <div class="empty-icon">📂</div>
+            <div class="empty-text">No Leads Found</div>
+            <p style="font-size: 0.85rem;">Try adjusting your filters, search queries, or add a lead manually.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- 1. Add Lead Modal -->
+  <div class="modal-overlay" id="add-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Lead</h3>
+        <button class="modal-close-btn" onclick="closeModal('add-modal')">&times;</button>
+      </div>
+      <form id="add-lead-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="add-name">Full Name *</label>
+            <input type="text" id="add-name" class="form-control" placeholder="e.g. Sarah Jenkins" required>
+          </div>
+          <div class="form-group">
+            <label for="add-email">Email Address *</label>
+            <input type="email" id="add-email" class="form-control" placeholder="e.g. sarah@domain.com" required>
+          </div>
+          <div class="form-group">
+            <label for="add-phone">Phone Number</label>
+            <input type="tel" id="add-phone" class="form-control" placeholder="e.g. +1 (555) 987-6543">
+          </div>
+          <div class="form-group">
+            <label for="add-source">Lead Source</label>
+            <input type="text" id="add-source" class="form-control" placeholder="e.g. Referral, Linkedin (Default: Manual)">
+          </div>
+          <div class="form-group">
+            <label for="add-status">Initial Status</label>
+            <select id="add-status" class="form-control">
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Converted">Converted</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="add-notes">Notes / Details</label>
+            <textarea id="add-notes" class="form-control" placeholder="Add initial notes or follow-up status..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('add-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Edit Lead Modal -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Lead Details</h3>
+        <button class="modal-close-btn" onclick="closeModal('edit-modal')">&times;</button>
+      </div>
+      <form id="edit-lead-form" novalidate>
+        <input type="hidden" id="edit-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="edit-name">Full Name *</label>
+            <input type="text" id="edit-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-email">Email Address *</label>
+            <input type="email" id="edit-email" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-phone">Phone Number</label>
+            <input type="tel" id="edit-phone" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="edit-source">Lead Source</label>
+            <input type="text" id="edit-source" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="edit-status">Status</label>
+            <select id="edit-status" class="form-control">
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Converted">Converted</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-notes">Notes / Details</label>
+            <textarea id="edit-notes" class="form-control"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('edit-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. View Details & Track Modal -->
+  <div class="modal-overlay" id="details-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Lead Information</h3>
+        <button class="modal-close-btn" onclick="closeModal('details-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="lead-details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Name</span>
+            <span class="detail-value" id="view-name">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Status</span>
+            <span id="view-status-badge">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email</span>
+            <span class="detail-value" id="view-email">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Phone</span>
+            <span class="detail-value" id="view-phone">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Source</span>
+            <span class="detail-value" id="view-source">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Created At</span>
+            <span class="detail-value" id="view-created">-</span>
+          </div>
+          <div class="detail-item detail-value-full">
+            <span class="detail-label">Last Updated</span>
+            <span class="detail-value" id="view-updated">-</span>
+          </div>
+        </div>
+
+        <div class="notes-timeline">
+          <h4>Follow-Up Actions & Notes</h4>
+          
+          <!-- Direct Quick Status Update & Note Editor Inside Detail View -->
+          <form id="details-follow-form" style="margin-bottom: 20px;">
+            <input type="hidden" id="view-id">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+              <div>
+                <label class="detail-label" for="view-update-status">Update Status</label>
+                <select id="view-update-status" class="form-control" style="padding: 8px 12px; font-size: 0.85rem;">
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Converted">Converted</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label class="detail-label" for="view-update-notes">Notes Log</label>
+              <textarea id="view-update-notes" class="form-control" style="min-height: 80px; font-size: 0.85rem; padding: 10px;" placeholder="Append follow up actions, client responses, or change history details..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem; width: 100%;">Update Activity Log</button>
+          </form>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('details-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
